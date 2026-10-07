@@ -8,6 +8,7 @@ nvcc -g -O0 -rdc=true -fmad=false -Xcompiler -fno-fast-math --ptxas-options=-v m
 sed -i 's/-nan/0.000000e+00/g' wr.txt
 sed -i 's/nan/0.000000e+00/g' wint.txt
 sed -i 's/-nan/0.000000e+00/g' xi_rho_data.txt
+sed -i 's/inf/0.000000e+00/g' xi_rho_data.txt
 python3 plots.py
 end_time=$(date +%s)
 elapsed_time=$(( end_time - start_time ))
